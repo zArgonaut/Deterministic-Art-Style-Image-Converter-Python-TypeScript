@@ -1,93 +1,93 @@
-Classic Cartoonizer 
-Um sistema determinístico de processamento digital de imagens (PDI) que converte fotografias em representações artísticas utilizando técnicas clássicas de visão computacional. Este projeto implementa cinco modalidades sem o uso de aprendizado de máquina: Detecção de Bordas, Quantização de Cores, Cartoon, HQ (meio-tom em P&B) e Pintura (pinceladas orientadas por gradiente).
+Classic Cartoonizer
+A deterministic digital image processing (DIP) system that converts photographs into artistic representations using classical computer vision techniques. This project implements five modalities without using machine learning: Edge Detection, Color Quantization, Cartoon, HQ (B&W halftone), and Painting (gradient-oriented strokes).
 
- Visão Geral Técnica
-O sistema aplica uma série de operadores clássicos de PDI para alcançar os efeitos artísticos desejados. Cada modalidade é construída a partir de um pipeline de operações modulares.
+Technical Overview
+The system applies a series of classic DIP operators to achieve the desired artistic effects. Each modality is built from a pipeline of modular operations.
 
-Pré-processamento: Aplicação de filtragem de mediana para suprimir ruído de impulso, preservando a nitidez das bordas.
+Pre-processing: Application of median filtering to suppress impulse noise while preserving edge sharpness.
 
-Detecção de Bordas (Canny): Uma sequência que inclui suavização Gaussiana, cálculo de gradientes com o operador de Sobel, supressão de não-máximos e histerese com limiares adaptativos baseados na mediana da intensidade da imagem.
+Edge Detection (Canny): A sequence that includes Gaussian smoothing, gradient calculation with the Sobel operator, non-maximum suppression, and hysteresis with adaptive thresholds based on the image's median intensity.
 
-Morfologia Matemática: Operações de dilatação/erosão e suas composições (abertura/fechamento) para refinar a espessura e a continuidade das pinceladas e contornos.
+Mathematical Morphology: Dilation/erosion operations and their compositions (opening/closing) to refine the thickness and continuity of strokes and contours.
 
-Filtragem com Preservação de Bordas: Uso de filtragem bilateral para suavizar as transições de cores em regiões homogêneas sem borrar os contornos.
+Edge-preserving Filtering: Use of bilateral filtering to smooth color transitions in homogeneous regions without blurring contours.
 
-Quantização de Cores: Algoritmo k-means aplicado no espaço de cores Lab, onde o parâmetro K controla o nível de abstração cromática.
+Color Quantization: The k-means algorithm applied in the Lab color space, where the K parameter controls the level of color abstraction.
 
-Composição do Efeito Cartoon: Uma operação bitwise entre as bordas invertidas e a imagem quantizada para sobrepor contornos escuros em cores chapadas.
+Cartoon Composition: A bitwise operation between the inverted edges and the quantized image to overlay dark contours on flat colors.
 
-Efeito HQ: Combinação de bordas de alta sensibilidade com dithering ordenado (usando uma matriz de Bayer) para simular a aparência de impressões em meio-tom.
+HQ Effect: Combination of high-sensitivity edges with ordered dithering (using a Bayer matrix) to simulate the appearance of halftone printing.
 
-Efeito de Pintura: Geração determinística de pinceladas orientadas por gradiente em múltiplas escalas, que são acumuladas em um buffer para construir a imagem final.
+Painting Effect: Deterministic generation of gradient-oriented strokes at multiple scales, which are accumulated in a buffer to construct the final image.
 
- Estrutura do Projeto
-O repositório está organizado de forma modular para separar lógica, dados e configuração.
+Project Structure
+The repository is organized in a modular fashion to separate logic, data, and configuration.
 
 Plaintext
 
 cartoonizador/
 ├── data/
-│   ├── entradas/          # Imagens de entrada
-│   └── saidas/            # Resultados do processamento
+│   ├── entradas/          # Input images
+│   └── saidas/            # Processing results
 ├── src/
 │   └── cartoonizer/
 │       ├── __init__.py
-│       ├── main.py        # CLI e menu interativo
-│       ├── ops.py         # Operadores (bordas, morfologia, dither, etc.)
-│       └── pipeline.py    # Encadeamento dos efeitos
+│       ├── main.py        # CLI and interactive menu
+│       ├── ops.py         # Operators (edges, morphology, dither, etc.)
+│       └── pipeline.py    # Effect chaining
 ├── config/
-│   └── settings.json      # Presets e parâmetros (opcional)
+│   └── settings.json      # Presets and parameters (optional)
 ├── .vscode/
-│   └── launch.json        # Configurações de execução rápida (opcional)
+│   └── launch.json        # Quick execution settings (optional)
 ├── requirements.txt
 └── README.md
-⚙️ Instalação e Configuração
-Siga os passos abaixo para configurar o ambiente e instalar as dependências necessárias.
+Installation and Setup
+Follow the steps below to configure the environment and install the necessary dependencies.
 
-Pré-requisitos
-Python 3.11+ (3.12 ou 3.13 recomendado)
+Prerequisites
+Python 3.11+ (3.12 or 3.13 recommended)
 
-Sistema Operacional: Windows 10/11, Linux ou macOS
+Operating System: Windows 10/11, Linux, or macOS
 
-pip atualizado
+An updated version of pip
 
-Ambiente Virtual e Dependências
-Crie um ambiente virtual e instale os pacotes a partir do arquivo requirements.txt.
+Virtual Environment and Dependencies
+Create a virtual environment and install the packages from the requirements.txt file.
 
 Windows (PowerShell):
 
 PowerShell
 
-# Criar e ativar o ambiente virtual
+# Create and activate the virtual environment
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-# Atualizar o pip e instalar as dependências
+# Upgrade pip and install dependencies
 pip install --upgrade pip
 pip install -r requirements.txt
 Linux/macOS (bash):
 
 Bash
 
-# Criar e ativar o ambiente virtual
+# Create and activate the virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Atualizar o pip e instalar as dependências
+# Upgrade pip and install dependencies
 pip install --upgrade pip
 pip install -r requirements.txt
-Instalação do OpenCV (se necessário)
-Se o OpenCV não for instalado corretamente via requirements.txt, você pode instalá-lo manualmente:
+OpenCV Installation (if needed)
+If OpenCV is not installed correctly via requirements.txt, you can install it manually:
 
 Bash
 
-# Versão com GUI
+# Version with GUI
 pip install opencv-contrib-python==4.10.0.84
 
-# Ou versão headless (para servidores, sem GUI)
+# Or headless version (for servers, without GUI)
 pip install opencv-contrib-python-headless
-Preparar Diretórios de Dados
-Crie as pastas para as imagens de entrada e saída.
+Prepare Data Directories
+Create the folders for input and output images.
 
 Windows (PowerShell):
 
@@ -100,163 +100,163 @@ Linux/macOS (bash):
 Bash
 
 mkdir -p data/entradas data/saidas
-Configuração Opcional com TypeScript/Node.js
-Se o projeto utilizar um arquivo de configuração gerado externamente:
+Optional TypeScript/Node.js Configuration
+If the project uses an externally generated configuration file:
 
 Bash
 
 npm ci
-npm run build  # Gera o arquivo config/settings.json
- Efeitos e Parâmetros
-Cada efeito possui um pipeline específico e parâmetros-chave que podem ser ajustados.
+npm run build  # Generates the config/settings.json file
+Effects and Parameters
+Each effect has a specific pipeline and key parameters that can be adjusted.
 
-1. Detecção de Bordas
-Sequência: Imagem → Escala de Cinza → Filtro de Mediana → Canny Adaptativo → (Opcional) Dilatação.
-
-Presets:
-
-Simple: Limiares mais altos, resultando em menos bordas e traços finos.
-
-Complete: Limiares mais baixos com dilatação, capturando mais detalhes com traços mais grossos.
-
-Parâmetros Principais: canny_sigma (sensibilidade) e espessura_borda (tamanho do elemento estruturante para dilatação).
-
-2. Quantização de Cores (k-means)
-Sequência: Imagem → Filtro Bilateral → Conversão para Lab → k-means → Reconstrução → Conversão para BGR.
+1. Edge Detection
+Sequence: Image → Grayscale → Median Filter → Adaptive Canny → (Optional) Dilation.
 
 Presets:
 
-Simple: K baixo (4-6) e suavização leve, para um efeito chapado.
+Simple: Higher thresholds, resulting in fewer edges and fine strokes.
 
-Complete: K médio/alto (10-16) e suavização intensa, para preservar nuances.
+Complete: Lower thresholds with dilation, capturing more details with bolder strokes.
 
-Parâmetros Principais: k_cores, bilateral_d, bilateral_sigma_c, bilateral_sigma_s.
+Main Parameters: canny_sigma (sensitivity) and espessura_borda (structuring element size for dilation).
 
-3. Cartoon (Composição Clássica)
-Sequência: Imagem Quantizada + Bordas Canny Invertidas → bitwise_and para sobrepor contornos escuros.
+2. Color Quantization (k-means)
+Sequence: Image → Bilateral Filter → Convert to Lab → k-means → Reconstruct → Convert to BGR.
 
-Parâmetros Principais: k_cores, canny_sigma, espessura_borda.
+Presets:
 
-4. HQ (Preto e Branco com Meio-tom)
-Sequência: Bordas de alta sensibilidade → Escala de Cinza → (Opcional) Dithering Ordenado (Bayer) → Ajuste de contraste.
+Simple: Low K (4-6) and light smoothing, for a flat effect.
 
-Parâmetros Principais: canny_sigma, espessura_borda, usar_halftone, halftone_n.
+Complete: Medium/high K (10-16) and intense smoothing, to preserve nuances.
 
-5. Pintura (Pinceladas Orientadas)
-Sequência por escala: Suavização Gaussiana → Gradientes de Sobel (gx/gy) → Orientação do gradiente → Amostragem de pontos significativos → Traçado de linhas orientadas → Acumulação e normalização.
+Main Parameters: k_cores, bilateral_d, bilateral_sigma_c, bilateral_sigma_s.
 
-Parâmetros Principais: Listas de escalas (strokes_radii, strokes_steps, strokes_thresh, strokes_len) e stroke_jitter.
+3. Cartoon (Classic Composition)
+Sequence: Quantized Image + Inverted Canny Edges → bitwise_and to overlay dark contours.
 
- Uso
-O sistema pode ser operado através de um menu interativo ou diretamente pela linha de comando (CLI).
+Main Parameters: k_cores, canny_sigma, espessura_borda.
 
-Menu Interativo
-Para uma experiência guiada, execute o menu de texto interativo:
+4. HQ (Black & White with Halftone)
+Sequence: High-sensitivity edges → Grayscale → (Optional) Ordered Dithering (Bayer) → Contrast adjustment.
+
+Main Parameters: canny_sigma, espessura_borda, usar_halftone, halftone_n.
+
+5. Painting (Oriented Strokes)
+Sequence per scale: Gaussian Smoothing → Sobel Gradients (gx/gy) → Gradient Orientation → Significant Point Sampling → Oriented Line Drawing → Accumulation and Normalization.
+
+Main Parameters: Scale lists (strokes_radii, strokes_steps, strokes_thresh, strokes_len) and stroke_jitter.
+
+Usage
+The system can be operated via an interactive menu or directly from the command line (CLI).
+
+Interactive Menu
+For a guided experience, run the interactive text menu:
 
 Bash
 
 python src/cartoonizer/main.py
-O menu oferece as seguintes opções:
+The menu offers the following options:
 
-Detecção de Bordas
+Edge Detection
 
-Quantização de Cores
+Color Quantization
 
-Efeito Cartoon
+Cartoon Effect
 
-Estilo HQ
+HQ Style
 
-Efeito de Pintura
+Painting Effect
 
-Conversão Completa (todos os estilos)
+Complete Conversion (all styles)
 
-Sair
+Exit
 
-O fluxo típico é: selecionar uma opção → escolher uma ou mais imagens de data/entradas/ → selecionar um preset (quando aplicável) → aguardar o processamento → os resultados serão salvos em data/saidas/.
+The typical workflow is: select an option → choose one or more images from data/entradas/ → select a preset (where applicable) → wait for processing → results will be saved in data/saidas/.
 
-Exemplos de Linha de Comando (CLI)
-Para automação e controle granular, utilize os argumentos da CLI.
+Command Line (CLI) Examples
+For automation and granular control, use the CLI arguments.
 
-Efeito Cartoon (cores chapadas + bordas finas):
+Cartoon Effect (flat colors + fine edges):
 
 Bash
 
 python src/cartoonizer/main.py --entrada data/entradas --saida data/saidas --estilo cartoon --k_cores 10 --canny_sigma 0.33 --espessura_borda 2
-Detecção de Bordas (Simples):
+Edge Detection (Simple):
 
 Bash
 
 python src/cartoonizer/main.py --entrada data/entradas --saida data/saidas --estilo bordas --canny_sigma 0.70 --espessura_borda 1
-Detecção de Bordas (Completa):
+Edge Detection (Complete):
 
 Bash
 
 python src/cartoonizer/main.py --entrada data/entradas --saida data/saidas --estilo bordas --canny_sigma 0.33 --espessura_borda 3
-Quantização de Cores (Simples, K=6):
+Color Quantization (Simple, K=6):
 
 Bash
 
 python src/cartoonizer/main.py --entrada data/entradas --saida data/saidas --estilo quantizacao --k_cores 6 --bilateral_d 3 --bilateral_sigma_c 30 --bilateral_sigma_s 30
-Efeito HQ com meio-tom (matriz de Bayer 8×8):
+HQ Effect with Halftone (8×8 Bayer matrix):
 
 Bash
 
 python src/cartoonizer/main.py --entrada data/entradas --saida data/saidas --estilo hq --canny_sigma 0.25 --espessura_borda 2 --usar_halftone true --halftone_n 8
-Efeito de Pintura (parâmetros padrão de múltiplas escalas):
+Painting Effect (default multi-scale parameters):
 
 Bash
 
 python src/cartoonizer/main.py --entrada data/entradas --saida data/saidas --estilo pintura
-Processar todos os estilos para o mesmo conjunto de imagens:
+Process all styles for the same image set:
 
 Bash
 
 python src/cartoonizer/main.py --entrada data/entradas --saida data/saidas --estilo all
-Execução no VS Code (Opcional)
-Configure o arquivo .vscode/launch.json para apontar para src/cartoonizer/main.py e inclua os argumentos desejados (ex: "--estilo", "<mode>"). Pressione F5 para iniciar a execução.
+VS Code Execution (Optional)
+Configure the .vscode/launch.json file to point to src/cartoonizer/main.py and include the desired arguments (e.g., "--estilo", "<mode>"). Press F5 to start execution.
 
- Boas Práticas e Dicas
-Use imagens de resolução moderada para equilibrar o tempo de execução e a qualidade. Para lotes grandes, considere redimensionar as imagens previamente.
+Best Practices and Tips
+Use images of moderate resolution to balance execution time and quality. For large batches, consider resizing the images beforehand.
 
-Ajuste k_cores (quantização) e canny_sigma (bordas) de acordo com o conteúdo da imagem. Retratos geralmente funcionam bem com um K mais baixo, enquanto cenas urbanas detalhadas podem exigir um K mais alto e bordas "completas".
+Adjust k_cores (quantization) and canny_sigma (edges) according to the image content. Portraits generally work well with a lower K, while detailed urban scenes may require a higher K and "complete" edges.
 
-No efeito HQ, o parâmetro halftone_n controla a granularidade do meio-tom (valores mais altos resultam em pontos mais espaçados e regulares).
+In the HQ effect, the halftone_n parameter controls the halftone granularity (higher values result in more spaced-out and regular dots).
 
-Para resultados reproduzíveis, fixe as sementes (seeds) em algoritmos com amostragem pseudoaleatória (como o de pintura).
+For reproducible results, fix the random seeds in algorithms with pseudo-random sampling (such as the painting effect).
 
- Limitações Conhecidas
-Sensibilidade a Parâmetros: Imagens com características muito diferentes podem exigir ajuste fino dos parâmetros para resultados ótimos.
+Known Limitations
+Parameter Sensitivity: Images with very different characteristics may require fine-tuning of parameters for optimal results.
 
-Processamento Sequencial: O processamento de grandes lotes é sequencial. Uma versão futura poderia integrar paralelização.
+Sequential Processing: The processing of large batches is sequential. A future version could integrate parallelization.
 
-Métricas de Avaliação: Este projeto foca na avaliação visual. Métricas quantitativas como SSIM ou PSNR poderiam ser integradas em versões futuras para análises comparativas.
+Evaluation Metrics: This project focuses on visual evaluation. Quantitative metrics like SSIM or PSNR could be integrated in future versions for comparative analysis.
 
- Licença e Créditos
-Este projeto é livre para uso educacional e acadêmico. Para uso comercial, por favor, credite o autor. O sistema foi estruturado como um baseline de PDI clássico, com ênfase na clareza técnica, modularidade e reprodutibilidade.
+License and Credits
+This project is free for educational and academic use. For commercial use, please credit the author. The system was structured as a classical DIP baseline, with an emphasis on technical clarity, modularity, and reproducibility.
 
- Comandos de Instalação Rápida
-Copie e cole o bloco de comandos correspondente ao seu sistema operacional para uma configuração rápida.
+Quick Setup Commands
+Copy and paste the command block corresponding to your operating system for a quick setup.
 
 <details>
 <summary><strong>Windows (PowerShell)</strong></summary>
 
 PowerShell
 
-# 1. Configurar ambiente e dependências
+# 1. Set up environment and dependencies
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
 pip install -r requirements.txt
 
-# 2. Configuração TypeScript (opcional)
+# 2. Optional TypeScript configuration
 npm ci
 npm run build
 
-# 3. Preparar diretórios
+# 3. Prepare directories
 New-Item -ItemType Directory -Force -Path .\data\entradas
 New-Item -ItemType Directory -Force -Path .\data\saidas
 
-# 4. Executar
+# 4. Run
 python src/cartoonizer/main.py
 </details>
 
@@ -265,19 +265,19 @@ python src/cartoonizer/main.py
 
 Bash
 
-# 1. Configurar ambiente e dependências
+# 1. Set up environment and dependencies
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
 
-# 2. Configuração TypeScript (opcional)
+# 2. Optional TypeScript configuration
 npm ci
 npm run build
 
-# 3. Preparar diretórios
+# 3. Prepare directories
 mkdir -p data/entradas data/saidas
 
-# 4. Executar
+# 4. Run
 python src/cartoonizer/main.py
 </details>

@@ -1,0 +1,25 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+
+# Node / TypeScript
+node_modules/
+config/settings.json
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Outputs
+data/Resultados/

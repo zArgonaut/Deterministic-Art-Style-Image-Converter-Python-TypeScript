@@ -1,0 +1,66 @@
+﻿import argparse
+from pathlib import Path
+from PIL import Image
+from .pipeline import cartoon_hq, cartoon_manga
+
+def ler_imagem(caminho: Path):
+    img = Image.open(caminho).convert("RGB")
+    return img
+
+def salvar_imagem(img_pil: Image.Image, saida: Path, nome_base: str, sufixo: str):
+    saida.mkdir(parents=True, exist_ok=True)
+    out = saida / f"{nome_base}_{sufixo}.png"
+    img_pil.save(out)
+    return out
+
+def processar_arquivo(caminho: Path, saida: Path, estilo: str, **kwargs):
+    img = ler_imagem(caminho)
+    nome_base = caminho.stem
+
+    if estilo == "hq":
+        out = cartoon_hq(img, **kwargs)
+        destino = salvar_imagem(out, saida, nome_base, "cartoonHQ")
+    elif estilo == "manga":
+        out = cartoon_manga(img, **kwargs)
+        destino = salvar_imagem(out, saida, nome_base, "cartoonManga")
+    else:
+        raise ValueError("Estilo inválido. Use 'hq' ou 'manga'.")
+
+    print(f"[OK] {caminho.name} -> {destino}")
+
+def listar_imagens(pasta: Path):
+    exts = {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp"}
+    for p in sorted(pasta.iterdir()):
+        if p.suffix.lower() in exts:
+            yield p
+
+def main():
+    parser = argparse.ArgumentParser(description="Cartoonizador (HQ / Mangá)")
+    parser.add_argument("--entrada", required=True, help="Arquivo ou pasta de entrada")
+    parser.add_argument("--saida", required=True, help="Pasta de saída")
+    parser.add_argument("--estilo", required=True, choices=["hq", "manga"], help="Estilo")
+    parser.add_argument("--k_cores", type=int, default=9, help="nº clusters k-means (HQ)")
+    parser.add_argument("--sigma_xdog", type=float, default=0.8, help="sigma XDoG")
+    parser.add_argument("--espessura_borda", type=int, default=1, help="dilatação de borda (px)")
+    parser.add_argument("--nivel_halftone", type=int, default=8, help="tamanho Bayer (mangá)")
+    args = parser.parse_args()
+
+    entrada = Path(args.entrada)
+    saida = Path(args.saida)
+    saida.mkdir(parents=True, exist_ok=True)
+
+    parametros = dict(
+        k_cores=args.k_cores,
+        sigma_xdog=args.sigma_xdog,
+        espessura_borda=args.espessura_borda,
+        nivel_halftone=args.nivel_halftone,
+    )
+
+    if entrada.is_dir():
+        for img in listar_imagens(entrada):
+            processar_arquivo(img, saida, args.estilo, **parametros)
+    else:
+        processar_arquivo(entrada, saida, args.estilo, **parametros)
+
+if __name__ == "__main__":
+    main()

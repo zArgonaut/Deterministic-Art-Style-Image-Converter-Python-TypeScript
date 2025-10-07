@@ -1,0 +1,5 @@
+﻿opencv-contrib-python==4.10.0.84
+numpy>=2.3.3
+Pillow>=11.0.0
+scikit-image>=0.25.0
+scipy>=1.16.0
